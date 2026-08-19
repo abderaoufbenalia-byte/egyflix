@@ -1,0 +1,1 @@
+<?php $a=ad($placement??'generic'); if($a): ?><div class="ad-slot"><?= $a['code'] ?></div><?php else: ?><div class="ad-slot"><span>ADVERTISEMENT</span></div><?php endif; ?>

@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^movie/([a-zA-Z0-9-]+)/?$ movie.php?slug=$1 [L,QSA]
+RewriteRule ^series/([a-zA-Z0-9-]+)/?$ series-detail.php?slug=$1 [L,QSA]
+RewriteRule ^watch/movie/([a-zA-Z0-9-]+)/?$ watch.php?type=movie&slug=$1 [L,QSA]
+RewriteRule ^watch/episode/([0-9]+)/?$ watch.php?type=episode&id=$1 [L,QSA]

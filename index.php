@@ -1,0 +1,10 @@
+<?php require_once 'includes/functions.php';
+$movies=db()->query("SELECT m.*,g.name genre_name,'movie' type FROM movies m LEFT JOIN movie_genres mg ON mg.movie_id=m.id LEFT JOIN genres g ON g.id=mg.genre_id GROUP BY m.id ORDER BY m.created_at DESC LIMIT 10")->fetchAll();
+$series=db()->query("SELECT s.*,g.name genre_name,'series' type FROM series s LEFT JOIN series_genres sg ON sg.series_id=s.id LEFT JOIN genres g ON g.id=sg.genre_id GROUP BY s.id ORDER BY s.created_at DESC LIMIT 10")->fetchAll(); ?>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EgyFlix — Movies & Series</title><meta name="description" content="Discover movies and series on EgyFlix"><link rel="stylesheet" href="assets/css/style.css"></head><body>
+<?php include 'includes/header.php'; ?><main><section class="hero"><div class="hero-content"><span class="eyebrow">WELCOME TO EGYFLIX</span><h1>Movies & Series.<br><strong>Your way.</strong></h1><p>Discover your next favorite movie or series in a fast, modern experience.</p><div class="actions"><a class="btn red" href="movies.php">Explore Movies</a><a class="btn ghost" href="series.php">Browse Series</a></div></div></section>
+<?php $placement='home_top';include 'includes/ad.php'; ?>
+<section class="section"><div class="section-head"><h2>🔥 Latest Movies</h2><a href="movies.php">View all</a></div><div class="cards"><?php foreach($movies as $m)include 'includes/card.php';?></div></section>
+<?php $placement='home_mid';include 'includes/ad.php'; ?>
+<section class="section"><div class="section-head"><h2>📺 Latest Series</h2><a href="series.php">View all</a></div><div class="cards"><?php foreach($series as $m)include 'includes/card.php';?></div></section>
+</main><?php include 'includes/footer.php';?></body></html>

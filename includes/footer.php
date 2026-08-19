@@ -1,0 +1,1 @@
+<footer><div><a class="logo" href="index.php"><span>E</span>GYFLIX</a><p>Movie & series discovery platform.</p></div><div class="footer-links"><a href="privacy.php">Privacy</a><a href="terms.php">Terms</a><a href="contact.php">Contact</a></div><p>© <?=date('Y')?> EgyFlix</p></footer>
